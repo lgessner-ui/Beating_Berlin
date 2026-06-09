@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin — The Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0A;
+    --white: #E8E4DC;
+    --blue: #4B6BFF;
+    --red: #C23B22;
+    --gray: #3A3A3A;
+    --muted: #888;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 0 24px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--gray);
+  }
+
+  .hero-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .hero-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(52px, 10vw, 88px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    animation: strobe 2.4s steps(1) 0.6s 3;
+  }
+
+  @keyframes strobe {
+    0%   { color: var(--white); }
+    25%  { color: var(--blue); }
+    50%  { color: var(--white); }
+    75%  { color: var(--red); }
+    100% { color: var(--white); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-title { animation: none; }
+  }
+
+  .hero-sub {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 420px;
+  }
+
+  .section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--gray);
+  }
+
+  .section:last-child {
+    border-bottom: none;
+    padding-bottom: 80px;
+  }
+
+  .section-tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+  }
+
+  .entry {
+    margin-bottom: 32px;
+  }
+
+  .entry:last-child {
+    margin-bottom: 0;
+  }
+
+  .entry-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .entry-meta {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .entry-meta span {
+    margin-right: 16px;
+  }
+
+  .entry-note {
+    font-size: 14px;
+    color: #BFBBAF;
+    line-height: 1.55;
+  }
+
+  .entry-alert {
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 6px;
+  }
+
+  .entry-thursday {
+    font-size: 12px;
+    color: var(--blue);
+    margin-top: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 0.04em;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    margin-right: 6px;
+    margin-bottom: 10px;
+    background: transparent;
+    border: 1px solid var(--gray);
+    color: var(--muted);
+  }
+
+  .tag.hard     { border-color: var(--blue); color: var(--blue); }
+  .tag.house    { border-color: #8B5CF6; color: #8B5CF6; }
+  .tag.queer    { border-color: #EC4899; color: #EC4899; }
+  .tag.mixed    { border-color: #22C55E; color: #22C55E; }
+  .tag.eclectic { border-color: #F97316; color: #F97316; }
+  .tag.exp      { border-color: #A78BFA; color: #A78BFA; }
+
+  .tip-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .tip-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #1E1E1E;
+    font-size: 14px;
+    color: #BFBBAF;
+    display: flex;
+    gap: 14px;
+  }
+
+  .tip-list li:last-child { border-bottom: none; }
+
+  .tip-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 2px;
+    min-width: 20px;
+  }
+
+  .hood-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  @media (max-width: 480px) {
+    .hood-grid { grid-template-columns: 1fr; }
+  }
+
+  .hood {
+    padding: 20px;
+    background: #111;
+  }
+
+  .hood.home { border-left: 2px solid var(--blue); }
+
+  .hood-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .hood-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-note { font-size: 12px; color: var(--muted); }
+
+  .footer-sig {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-label">Thursday, June 18 2026 &nbsp;/&nbsp; A personal guide</p>
+  <h1 class="hero-title">BERLIN VS. L, M & M</h1>
+  <p class="hero-sub">Thursday June 18. All events are pulled from RA. Everything else you need to know.</p>
+</div>
+
+<div class="section">
+  <p class="section-tag">Where to Stay</p>
+  <h2 class="section-title">Neighborhoods</h2>
+  <div class="hood-grid">
+    <div class="hood home">
+      <p class="hood-name">Tiergarten ← us</p>
+      <p class="hood-desc">Central park district. Easy S-Bahn to Friedrichshain. 15–20 min to most clubs.</p>
+    </div>
+    <div class="hood">
+      <p class="hood-name">Friedrichshain</p>
+      <p class="hood-desc">Where the night lives. Club OST, Renate, and Berghain are all here.</p>
+    </div>
+    <div class="hood">
+      <p class="hood-name">Kreuzberg</p>
+      <p class="hood-desc">Grittier, more diverse. Best bar scene for pre-gaming before heading east.</p>
+    </div>
+    <div class="hood">
+      <p class="hood-name">Neukölln</p>
+      <p class="hood-desc">Late-night bars, underground events. Locals' pick for a slower start.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-tag">Thursday June 18 — Confirmed Open w/ Event Names</p>
+  <h2 class="section-title">Where to Go</h2>
+
+  <div class="entry">
+    <p class="entry-name">Club OST</p>
+    <div>
+      <span class="tag hard">Hard Techno</span>
+      <span class="tag house">Hard Groove</span>
+    </div>
+    <p class="entry-meta">
+      <span>Alt-Stralau 1–2, Friedrichshain</span>
+    </p>
+    <p class="entry-note">Two floors, outdoor area, and a sound system worth the trip. No-photo policy enforced. Door is relaxed compared to most Berlin venues — great for us three. Dress all black, a little edge goes a long way.</p>
+    <p class="entry-thursday">↗ Thu Jun 18: Savory — Techno Every Thursday · ra.co/events/2451861</p>
+  </div>
+
+  <div class="entry">
+    <p class="entry-name">Renate</p>
+    <div>
+      <span class="tag house">House</span>
+      <span class="tag eclectic">Eclectic</span>
+      <span class="tag mixed">Mixed</span>
+    </div>
+    <p class="entry-meta">
+      <span>Alt-Stralau 70, Friedrichshain</span>
+    </p>
+    <p class="entry-note">Converted apartment block turned labyrinth club — multiple themed rooms, garden with hand-built swings, secret attic floor. Music runs disco house to experimental. Creative outfits welcome, glitter and flair fits here. All black base works. Us three should be fine, Maya you lead the way.</p>
+    <p class="entry-thursday">↗ Thu Jun 18: Renate x Salo · ra.co/events/2438720</p>
+  </div>
+
+  <div class="entry">
+    <p class="entry-name">Berghain / Säule</p>
+    <div>
+      <span class="tag hard">Techno</span>
+      <span class="tag exp">Experimental</span>
+    </div>
+    <p class="entry-meta">
+      <span>Am Wriezener Bhf, Friedrichshain</span>
+    </p>
+    <p class="entry-note">The Säule is Berghain's smallest room, underneath the main floor, and runs more experimental and conceptual programming. Thursday entry is significantly easier than a weekend night. All black, small group, no phone on the dancefloor. We can try to give it a shot but....</p>
+    <p class="entry-thursday">↗ Thu Jun 18: Pure Space · ra.co/events/2436433</p>
+  </div>
+
+  <div class="entry">
+    <p class="entry-name">Der Weiße Hase</p>
+    <div>
+      <span class="tag hard">Techno</span>
+      <span class="tag house">House</span>
+    </div>
+    <p class="entry-meta">
+      <span>Revaler Str. 99, Friedrichshain</span>
+    </p>
+    <p class="entry-note">Smaller underground venue tucked into the RAW Gelände complex. Relaxed door, genuine crowd, no tourist trap energy. Running their 11-year anniversary that Thursday — a proper local night. Good backup if the other doors don't work out, or a solid first stop.</p>
+    <p class="entry-thursday">↗ Thu Jun 18: 11 Jahre Der Weiße Hase / STRAFF · ra.co/events/2422028</p>
+  </div>
+
+</div>
+
+<div class="section">
+  <p class="section-tag">Before You Go</p>
+  <h2 class="section-title">Door + Etiquette</h2>
+  <ul class="tip-list">
+    <li><span class="tip-num">01</span><span>All black is the baseline. A deliberate statement piece — interesting jewelry, a harness, something with texture. Tourist-ready or overdressed gets you turned away.</span></li>
+    <li><span class="tip-num">02</span><span>Go in pairs or small groups. Five or more is difficult at most doors. Large groups of men get rejected at Renate specifically.</span></li>
+    <li><span class="tip-num">03</span><span>Don't rehearse what to say at the door. Bouncers clock nervousness faster than bad clothes. Act like you belong.</span></li>
+    <li><span class="tip-num">04</span><span>NO CAMERAS OR PHONES. YOU WILL GET KICKED OUT.</span></li>
+    <li><span class="tip-num">05</span><span>Thursday nights are easier across the board. Shorter queues, more relaxed doors. We are still leaving at 1am.</span></li>
+    <li><span class="tip-num">06</span><span>Coat check everything. Coins only at most venues, around €2–4. You'll want your hands free.</span></li>
+    <li><span class="tip-num">07</span><span>Water is usually free at the bar. Ask for it.</span></li>
+    <li><span class="tip-num">08</span><span>From Tiergarten, S-Bahn to Ostkreuz gets you close to OST, Renate, and Berghain. We will uber back at the end of the night, it is easier than navigating night buses.</span></li>
+  </ul>
+</div>
+
+<div class="section">
+  <p class="section-tag">Earlier in the Night</p>
+  <h2 class="section-title">Bars Worth Knowing</h2>
+
+  <div class="entry">
+    <p class="entry-name">Madame Claude</p>
+    <p class="entry-meta"><span>Lübbener Str. 19, Kreuzberg</span></p>
+    <p class="entry-note">Furniture on the ceiling. Live music, cheap drinks, weird art. Good for a long pre-game. I have heard its a bit interesting though...</p>
+  </div>
+
+  <div class="entry">
+    <p class="entry-name">PANDORAS</p>
+    <p class="entry-meta"><span>Zossener Str. 65</span></p>
+    <p class="entry-note">Super unique bar. People say its super special. Inside an old church</p>
+  </div>
+
+  <div class="entry">
+    <p class="entry-name">Feuermelder</p>
+    <p class="entry-meta"><span>Krossener Str. 24, Friedrichshain</span></p>
+    <p class="entry-note">One of the last punk-scene bars from the 90s where you can still smoke inside. Walls covered in stickers, three pinball machines, pool table, loud rock and hardcore. Red walls decorated with skulls and scene memorabilia. Maybe LaFayette vibes but better.</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p class="footer-note">Club listings verified via RA for Thu Jun 18 2026. Always check venue socials before going.</p>
+  <p class="footer-sig">Made for the trip.</p>
+</div>
+
+</body>
+</html>
